@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 自定义标题栏 -->
+  <div class="title-bar" id="titleBar">
+    <span class="title-text">🍅 番茄钟</span>
+    <div class="title-actions">
+      <button class="title-btn pin-btn" id="pinBtn" title="窗口置顶">📌</button>
+      <button class="title-btn min-btn" id="minBtn" title="最小化">─</button>
+      <button class="title-btn close-btn" id="closeBtn" title="关闭到托盘">✕</button>
+    </div>
+  </div>
+
+  <!-- 主内容 -->
+  <div class="container">
+    <!-- 圆形进度条 -->
+    <div class="progress-ring-wrapper">
+      <svg class="progress-ring" viewBox="0 0 200 200">
+        <!-- 背景圆环 -->
+        <circle class="ring-bg"
+                cx="100" cy="100" r="88"
+                fill="none"
+                stroke="rgba(255,255,255,0.1)"
+                stroke-width="8" />
+        <!-- 进度圆环 -->
+        <circle class="ring-progress"
+                cx="100" cy="100" r="88"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="8"
+                stroke-linecap="round"
+                stroke-dasharray="552.92"
+                stroke-dashoffset="0"
+                id="progressRing" />
+      </svg>
+      <!-- 倒计时显示 -->
+      <div class="timer-display">
+        <div class="timer-time" id="timerTime">25:00</div>
+        <div class="timer-status" id="timerStatus">准备开始</div>
+      </div>
+    </div>
+
+    <!-- 按钮区域 -->
+    <div class="controls">
+      <button class="btn btn-primary" id="btnStart">开始</button>
+      <button class="btn btn-secondary" id="btnReset">重置</button>
+    </div>
+
+    <!-- 跳过/下一步 -->
+    <div class="skip-area">
+      <button class="btn btn-ghost" id="btnSkip" disabled>跳过 ▸</button>
+    </div>
+
+    <!-- 番茄计数 -->
+    <div class="pomodoro-count" id="pomodoroDots"></div>
+    <div class="pomodoro-label" id="pomodoroLabel">今日完成：0 个番茄</div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
